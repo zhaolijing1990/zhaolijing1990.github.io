@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赵栗婧 · 教育产品 × AI 工程化</title>
+<meta name="description" content="赵栗婧，教育产品与 AI 工程化实践者。做过 180+ 节 K12 课程、十模块三版作文批改报告，以及课程/学情导出工具。">
+<style>
+:root{--paper:#f6f1e7;--card:#fffdf8;--ink:#1e2a24;--muted:#6c756e;--green:#1f4d3a;--green2:#2f6a52;--amber:#f1b84b;--line:rgba(30,42,36,.14);--red:#a9442c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Avenir Next","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.top{max-width:1180px;margin:0 auto;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.08em;color:var(--muted)}
+.brand b{color:var(--ink);font-weight:600;letter-spacing:.02em;font-size:15px}
+.brand i{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--green);position:relative}
+.brand i:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--amber);right:-2px;top:2px}
+nav{display:flex;gap:22px;font-size:13px;color:var(--muted)} nav a:hover{color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:0 28px 80px}
+.hero{padding:72px 0 54px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:64px;align-items:end}
+.eyebrow{font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:var(--green);margin:0 0 22px}
+h1{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-weight:600;font-size:clamp(46px,6.4vw,86px);line-height:1.1;letter-spacing:-.025em;margin:0}
+h1 em{font-style:normal;color:var(--green)}
+.intro{font-family:"Songti SC",serif;font-size:22px;line-height:1.65;color:#34443a;margin:28px 0 0;max-width:640px}
+.aside{border-left:3px solid var(--amber);padding-left:22px;font-size:14px;color:var(--muted)}
+.aside p{margin:0 0 16px}
+.aside strong{color:var(--ink);font-weight:600;display:block;margin-bottom:5px}
+.aside .now{font-family:"Songti SC",serif;font-size:20px;line-height:1.55;color:var(--ink);margin:0 0 18px}
+.rule{display:flex;align-items:baseline;gap:18px;border-top:1px solid var(--line);padding-top:16px;margin-top:18px;font-size:13px;color:var(--muted)}
+.rule b{font-family:"Songti SC",serif;font-size:24px;color:var(--ink);font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.metric{background:var(--paper);padding:20px 4px 18px 0}
+.metric .n{font-family:"Songti SC",serif;font-size:38px;line-height:1;color:var(--ink)}
+.metric .l{font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.03em}
+section{padding-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:28px}
+.sec-no{font-size:12px;letter-spacing:.12em;color:var(--green)}
+h2{font-family:"Songti SC",serif;font-size:32px;line-height:1.3;font-weight:600;margin:0}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.work{background:var(--card);padding:26px 24px 28px;display:flex;flex-direction:column;min-height:270px}
+.work .tag{font-size:11px;letter-spacing:.1em;color:var(--green);margin-bottom:10px}
+.work h3{font-family:"Songti SC",serif;font-size:24px;line-height:1.4;margin:0 0 12px}
+.work p{font-size:14px;color:#4c5d50;margin:0}
+.work .meta{margin-top:auto;padding-top:18px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.projects{display:grid;gap:14px}
+.project{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);padding:24px 26px;transition:background .15s}
+.project:hover{background:#fff7e6}
+.project h3{font-family:"Songti SC",serif;font-size:25px;margin:0 0 6px}
+.project p{font-size:14px;color:#4c5d50;margin:0}
+.project .go{font-size:13px;color:var(--green);white-space:nowrap}
+.beliefs{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+.beliefs .b{font-family:"Songti SC",serif;font-size:21px;line-height:1.6;border-top:2px solid var(--ink);padding-top:16px}
+.beliefs .b span{display:block;font-family:"Avenir Next","PingFang SC",sans-serif;font-size:13px;color:var(--muted);line-height:1.7;margin-top:10px}
+.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:54px;align-items:start;border-top:1px solid var(--line);margin-top:70px;padding-top:32px}
+.contact h2{font-size:28px;margin-bottom:12px}
+.contact p{font-size:14px;color:#3d4a42;margin:0 0 12px}
+.contact a.mail{font-family:"Songti SC",serif;font-size:24px;color:var(--green);border-bottom:1px solid rgba(31,77,58,.35)}
+.contact .small{font-size:12px;color:var(--muted)}
+footer{max-width:1180px;margin:0 auto;padding:22px 28px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:34px;padding-top:52px}.work-grid{grid-template-columns:1fr}.beliefs{grid-template-columns:1fr;gap:24px}.contact{grid-template-columns:1fr;gap:18px}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.top{padding:18px}main{padding:0 18px 60px}nav{gap:14px}.project{grid-template-columns:1fr}.metric{padding:16px 4px}.rule{flex-wrap:wrap}}
+@media(max-width:560px){.top{flex-direction:column;align-items:flex-start;gap:10px}nav{gap:14px;font-size:12px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><i></i><span><b>赵栗婧</b><br>教育 × AI</span></a>
+  <nav><a href="#work">我在做什么</a><a href="#projects">最近做的</a><a href="workbench.html">工作台</a><a href="tool.html">预检台</a><a href="#contact">联系</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Zhao Lijing / Education × AI</p>
+      <h1>把好的教育，<br>做成<em>能规模交付</em>的产品。</h1>
+      <p class="intro">8 年软件工程底子，做过 1 年一线家教。现在在天赋吉运 / 于月上，做 K12 课程工业化和 AI 作文批改产品。</p>
+      <div class="rule"><b>现在</b><span>正在补同一个短板：把已经做好的东西，交到真实用户手里。</span></div>
+    </div>
+    <aside class="aside">
+      <div class="now">把米老师的教学法，<br>拆成颗粒、工具和能交给团队的 SOP。</div>
+      <p><strong>在做</strong>K12 课程流水线 / AI 作文批改 / 于月上平台</p>
+      <p><strong>正在学</strong>一堂 · AI 大航海十大官方任务</p>
+      <p><strong>可以聊</strong>教育产品、课程工业化、AI 工程化落地</p>
+    </aside>
+  </section>
+
+  <div class="metrics">
+    <div class="metric"><div class="n">180+</div><div class="l">节 K12 课程从 0 到上线</div></div>
+    <div class="metric"><div class="n">3,245</div><div class="l">个课程颗粒节点逐条对账</div></div>
+    <div class="metric"><div class="n">10 × 3</div><div class="l">作文批改十模块 × 三版报告</div></div>
+    <div class="metric"><div class="n">121</div><div class="l">个作文批改单测</div></div>
+  </div>
+
+  <section id="work">
+    <div class="sec-head"><span class="sec-no">01</span><h2>我在做什么</h2></div>
+    <div class="work-grid">
+      <article class="work">
+        <div class="tag">课程工业化</div>
+        <h3>把教学法拆成<br>可复用的颗粒</h3>
+        <p>把米老师的 N+1、四类教学颗粒和“只删不改”的做课原则，变成课程产线：素材、切片、逐字稿、颗粒表、平台建课、对账。带过 180+ 节 K12 课程，3,245 个颗粒节点逐条对账。</p>
+        <div class="meta">少儿英语音标 / 汉字启蒙 / 拓展识字 / 四年级语文</div>
+      </article>
+      <article class="work">
+        <div class="tag">AI 作文批改</div>
+        <h3>把一套批改方法<br>做成一个产品</h3>
+        <p>十模块、三版报告（学生/家长/教师）、八个档位、一源三态输出。共享评分内核，121 个单测，跨平台验证。另做了一个交付预检台，在报告发出去前把分数、章节和占位符对一遍。</p>
+        <div class="meta">十模块 / 三版 / 评分内核 / 交付质检</div>
+      </article>
+      <article class="work">
+        <div class="tag">平台与数据</div>
+        <h3>让课程进得去，<br>学情出得来</h3>
+        <p>做过教师端整门课程的批量导出（55 门课、1,826 张图、2,868 段视频），也做过学生学习记录的导出和成长报告流水线。把老师每天重复的搬运，变成可复用的脚本和流程。</p>
+        <div class="meta">于月上 3.0 / 4.0 接口 / Word ↔ 颗粒表</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head"><span class="sec-no">02</span><h2>最近做的</h2></div>
+    <div class="projects">
+      <a class="project" href="tool.html">
+        <div><h3>作文批改 · 交付预检台</h3><p>选一个批改报告文件夹，浏览器本地对章节、分数、雷达图和占位符。学生原文不上传。</p></div>
+        <div class="go">打开工具 →</div>
+      </a>
+      <a class="project" href="workbench.html">
+        <div><h3>作文批改 · 交付工作台</h3><p>从原稿到家长手里的五个里程碑，以及这周唯一的目标：把一份合格的报告送到 3 位真实家长手里。</p></div>
+        <div class="go">打开工作台 →</div>
+      </a>
+      <div class="project">
+        <div><h3>一堂 AI 大航海 · 十大任务</h3><p>正在进行中：场景梳理、Partner、Skill、双三角、知识库、Agent 助理/分身、VibeCoding、AI 工作台、个人网站。</p></div>
+        <div class="go">进行中</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">03</span><h2>我信的三件事</h2></div>
+    <div class="beliefs">
+      <div class="b">教学正确性<br>优先于格式正确<span>一份报告可以不好看，但不能把错的教给孩子。</span></div>
+      <div class="b">被使用的不完美<br>好过没人用的完美<span>先有一份被真人看过的东西，再谈版本和规模。</span></div>
+      <div class="b">AI 放大判断，<br>不替代判断<span>脚本管确定性，模型管不确定；最后签字的人还是我。</span></div>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <div>
+      <h2>联系我</h2>
+      <p>教育产品、课程制作、AI 工程化，或者只是想聊聊这十条任务，都可以找我。</p>
+      <p><a class="mail" href="mailto:1242235861@qq.com">1242235861@qq.com</a></p>
+      <p>飞书搜索：赵栗婧（工作联系）</p>
+      <p class="small">这个网站没有统计脚本，不追踪访问者。</p>
+    </div>
+    <div>
+      <h2>最近在补的</h2>
+      <p>不是工具，也不是产能。是把一份已经合格的报告，发到 3 位真实家长手里，然后等回第一句反馈。</p>
+      <p class="small">2026 年冬 · 河北</p>
+    </div>
+  </div>
+</main>
+<footer><span>赵栗婧 · 教育产品 × AI 工程化</span><span>2026</span></footer>
+</body>
+</html>
