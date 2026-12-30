@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作文批改交付工作台 · 赵栗婧</title>
+<style>
+:root{--paper:#f6f1e7;--card:#fffdf8;--ink:#1e2a24;--muted:#6c756e;--green:#1f4d3a;--green2:#2f6a52;--amber:#f1b84b;--line:rgba(30,42,36,.14);--red:#a9442c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Avenir Next","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.top{max-width:1180px;margin:0 auto;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.08em;color:var(--muted)}
+.brand b{color:var(--ink);font-weight:600;letter-spacing:.02em;font-size:15px}
+.brand i{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--green);position:relative}
+.brand i:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--amber);right:-2px;top:2px}
+nav{display:flex;gap:22px;font-size:13px;color:var(--muted)} nav a:hover{color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:0 28px 70px}
+.hero{padding:56px 0 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:54px;align-items:end}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin:0 0 18px}
+h1{font-family:"Songti SC","STSong",serif;font-weight:600;font-size:clamp(38px,4.8vw,60px);line-height:1.14;letter-spacing:-.02em;margin:0}
+h1 em{font-style:normal;color:var(--green)}
+.lead{font-family:"Songti SC",serif;font-size:21px;line-height:1.6;margin:24px 0 0;color:#34443a}
+.hero-note{font-size:14px;color:var(--muted);border-left:3px solid var(--amber);padding-left:18px;margin-top:28px;max-width:520px}
+.hero-side{background:var(--green);color:#f3ede0;padding:26px 28px;border-radius:2px}
+.hero-side .k{font-size:11px;letter-spacing:.15em;opacity:.72}
+.hero-side .big{font-family:"Songti SC",serif;font-size:30px;line-height:1.35;margin:10px 0 14px}
+.hero-side p{margin:0;font-size:14px;opacity:.88}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:12px}
+.step{background:var(--card);padding:22px 20px;min-height:250px;display:flex;flex-direction:column}
+.step .no{font-size:12px;letter-spacing:.12em;color:var(--muted)}
+.step h3{font-family:"Songti SC",serif;font-size:22px;margin:8px 0 8px;line-height:1.3}
+.step p{font-size:13px;line-height:1.65;color:#4c5d50;margin:0 0 12px}
+.step .gate{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted)}
+.step .status{display:inline-block;font-size:11px;letter-spacing:.05em;margin-bottom:8px;color:var(--green);font-weight:600}
+.step.open .status{color:var(--red)}
+.step.todo{background:#faf5ea}
+.tool-link{display:inline-block;margin-top:10px;font-size:13px;color:var(--green);border-bottom:1px solid currentColor}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:50px}
+.metric{background:var(--card);padding:24px 26px}
+.metric .num{font-family:"Songti SC",serif;font-size:48px;line-height:1;color:var(--ink)}
+.metric .num small{font-size:20px;color:var(--muted)}
+.metric .lab{font-size:12px;color:var(--muted);margin-top:10px;letter-spacing:.04em}
+.metric .note{font-size:13px;color:#4c5d50;margin-top:8px}
+.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:54px;margin-top:56px}
+h2{font-family:"Songti SC",serif;font-size:28px;font-weight:600;margin:0 0 14px}
+.cols p,.cols li{font-size:14px;color:#3d4a42}
+.cols ul{padding-left:20px;margin:0}
+.cols li{margin-bottom:8px}
+.today{border:1px solid var(--line);background:var(--card);padding:24px 26px;margin-top:26px}
+.today .tag{font-size:11px;letter-spacing:.12em;color:var(--red);font-weight:700}
+.today p{margin:6px 0 0;font-family:"Songti SC",serif;font-size:20px;line-height:1.55}
+.foot{max-width:1180px;margin:0 auto;padding:24px 28px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.fine{font-size:12px;color:var(--muted)}
+@media(max-width:980px){.flow{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;gap:28px}.cols{grid-template-columns:1fr;gap:26px}}
+@media(max-width:640px){.flow{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.top{padding:18px}main{padding:0 18px 50px}.step{min-height:0}.hero-side{padding:22px}}
+@media(max-width:560px){.top{flex-direction:column;align-items:flex-start;gap:10px}nav{gap:14px;font-size:12px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><i></i><span><b>赵栗婧</b><br>教育 × AI</span></a>
+  <nav><a href="index.html">首页</a><a href="workbench.html">工作台</a><a href="tool.html">预检台</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">AI workbench / 02</p>
+      <h1>从原稿到家长手里，<br><em>每一步</em>都看得见。</h1>
+      <p class="lead">把一个个技能，串成一条能交付的任务流。</p>
+      <p class="hero-note">这是作文批改交付线的演示版工作台。它不替代报告本身，只回答一个问题：现在卡在哪、下一步该谁做什么。</p>
+    </div>
+    <aside class="hero-side">
+      <div class="k">THIS WEEK / 唯一目标</div>
+      <div class="big">先把一份合格的报告，<br>送到 3 位真实家长手里。</div>
+      <p>先要一条反馈，再谈新增功能。质检、课程产能都在这条线后面排队。</p>
+    </aside>
+  </section>
+
+  <section aria-label="任务流">
+    <div class="flow">
+      <div class="step">
+        <div class="no">01 / INPUT</div>
+        <div class="status">有真实样例</div>
+        <h3>原稿还原</h3>
+        <p>学生原稿图片或文字进，OCR 修订可回查，最后落到一份 essay.json。</p>
+        <div class="gate">门：OCR 修订有记录，学生原文能对得上。</div>
+      </div>
+      <div class="step">
+        <div class="no">02 / GENERATE</div>
+        <div class="status">4 份真实样例</div>
+        <h3>报告生成</h3>
+        <p>十个模块 × 三个版本：总体评价、评分卡、亮点、问题、逐段、病句、升格、行动、培养、结语。</p>
+        <div class="gate">门：四版 × 十模块，40 个章节文件齐全。</div>
+      </div>
+      <div class="step">
+        <div class="no">03 / CHECK</div>
+        <div class="status">已跑通</div>
+        <h3>交付质检</h3>
+        <p>分数卡、六维表、雷达图、score.json 四处对账；扫缺章、占位符、学生版用语。</p>
+        <div class="gate">门：0 个 FAIL；WARN 人看过。</div>
+        <a class="tool-link" href="tool.html">打开交付预检台 →</a>
+      </div>
+      <div class="step">
+        <div class="no">04 / TRANSLATE</div>
+        <div class="status">第一版已完成</div>
+        <h3>家长版一页纸</h3>
+        <p>把 10 章报告压成家长 3 分钟能读完的一页：3 个亮点、1 个重点、2 个今晚能做的动作。</p>
+        <div class="gate">门：家长读完后能说出下一步做什么。</div>
+      </div>
+      <div class="step open todo">
+        <div class="no">05 / DELIVER</div>
+        <div class="status">待发出</div>
+        <h3>真实反馈</h3>
+        <p>先给 3 位已经在等着的家长/助教，不找陌生人，不急着收费。</p>
+        <div class="gate">门：至少 1 条真实反馈回来。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="metrics" aria-label="本周三个数">
+    <div class="metric"><div class="num">4</div><div class="lab">份报告已质检</div><div class="note">4 个学段样例；0 个 FAIL，2 个词的 WARN 看了上下文。</div></div>
+    <div class="metric"><div class="num">1</div><div class="lab">份家长版已写</div><div class="note">从一份五年级书信体报告里提炼出来，还没有发给真人。</div></div>
+    <div class="metric"><div class="num">0<small> / 3</small></div><div class="lab">位真实家长已触达</div><div class="note">这一格空着，就是当前最大的卡点。</div></div>
+  </section>
+
+  <div class="cols">
+    <div>
+      <h2>这个工作台里挂着什么</h2>
+      <ul>
+        <li><b>Skill</b>：作文批改交付质检，只读检查，不改报告；有脚本，有清单，有 4 份真实报告的运行记录。</li>
+        <li><b>工具</b>：交付预检台，选择 task 文件夹，浏览器本地完成检查，学生原文不上传。</li>
+        <li><b>模板</b>：家长版一页纸，三亮点、一重点、两动作。</li>
+        <li><b>权限</b>：学生原文只在本机；对外只发脱敏后的家长版；三版报告分开发。</li>
+      </ul>
+      <div class="today">
+        <span class="tag">今天只做这一件</span>
+        <p>把那份写好的家长版一页纸发出去，收一句反馈回来。先别再改工具。</p>
+      </div>
+    </div>
+    <div>
+      <h2>它不做什么</h2>
+      <p>不替老师判断分数公不公平，不替家长决定怎么教育孩子，不替代米老师和教研负责人的最终定稿。</p>
+      <p>它只做一件事：让一条已经跑过 4 份样例的交付线，有明确的下一步和下一个负责人。</p>
+      <p class="fine">演示版，已脱敏。正式版数据只在本地，不放进公开页面。</p>
+    </div>
+  </div>
+</main>
+<footer class="foot"><span>作文批改 · 交付工作台（演示版）</span><span>2026-12-30 · 赵栗婧</span></footer>
+</body>
+</html>
