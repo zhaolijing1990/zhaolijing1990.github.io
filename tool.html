@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交付预检台 · 作文批改</title>
+<style>
+:root{--paper:#f6f1e7;--paper2:#fffdf8;--ink:#1e2a24;--muted:#6c756e;--green:#1f4d3a;--green2:#2f6a52;--amber:#f1b84b;--line:rgba(30,42,36,.14);--red:#a9442c;--warn:#9a6a17;--ok:#2f6a52}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Avenir Next","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.top{max-width:1180px;margin:0 auto;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.08em;color:var(--muted)}
+.brand b{color:var(--ink);font-weight:600;letter-spacing:.02em;font-size:15px}
+.brand i{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--green);position:relative}
+.brand i:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--amber);right:-2px;top:2px}
+nav{display:flex;gap:22px;font-size:13px;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:0 28px 80px}
+.hero{padding:64px 0 46px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:60px;align-items:end}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin:0 0 18px}
+h1{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-weight:600;font-size:clamp(46px,6.2vw,82px);line-height:1.08;letter-spacing:-.02em;margin:0}
+h1 em{font-style:normal;color:var(--green)}
+.lead{font-family:"Songti SC","STSong",serif;font-size:22px;line-height:1.6;margin:26px 0 0;color:#34443a}
+.hero-note{font-size:14px;color:var(--muted);border-left:3px solid var(--amber);padding-left:18px;margin-top:34px;max-width:520px}
+.hero-side{font-size:14px;color:var(--muted);padding-bottom:8px}
+.hero-side p{margin:0 0 14px}
+.hero-side strong{color:var(--ink);font-weight:600}
+.panel{background:var(--paper2);border:1px solid var(--line);border-radius:2px;padding:28px;box-shadow:0 18px 50px -36px rgba(31,77,58,.35)}
+.picker{border:1px dashed rgba(31,77,58,.38);padding:26px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;background:rgba(31,77,58,.025)}
+.picker label{cursor:pointer;background:var(--green);color:#fff;padding:11px 20px;border-radius:2px;font-size:14px;letter-spacing:.03em}
+.picker label:hover{background:var(--green2)}
+#folder{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.picker .hint{font-size:13px;color:var(--muted);flex:1;min-width:240px}
+.picker .name{font-size:13px;color:var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:24px;flex-wrap:wrap}
+.mode{font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.stat{background:var(--paper2);padding:18px 20px}
+.stat .num{font-family:"Songti SC",serif;font-size:34px;line-height:1;color:var(--ink)}
+.stat .label{font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.04em}
+.verdict{margin:24px 0 10px;font-family:"Songti SC",serif;font-size:24px}
+.verdict.ok{color:var(--ok)}.verdict.fail{color:var(--red)}.verdict.warn{color:var(--warn)}
+.verdict small{font-family:"Avenir Next","PingFang SC",sans-serif;font-size:13px;color:var(--muted);display:block;margin-top:4px}
+.checks{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.checks li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.badge{font-size:11px;letter-spacing:.08em;font-weight:700;padding-top:3px}
+.badge.PASS{color:var(--ok)}.badge.WARN{color:var(--warn)}.badge.FAIL{color:var(--red)}
+.check-msg{font-weight:500}
+.check-ev{font-size:12.5px;color:var(--muted);margin-top:3px;word-break:break-word}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;margin-top:70px;border-top:1px solid var(--line);padding-top:42px}
+h2{font-family:"Songti SC",serif;font-size:28px;font-weight:600;margin:0 0 18px}
+.how p,.how li{font-size:14px;color:#3d4a42}
+.how ol{padding-left:20px;margin:0}
+.how li{margin-bottom:10px}
+.fine{font-size:12px;color:var(--muted)}
+footer{max-width:1180px;margin:0 auto;padding:28px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:rgba(31,77,58,.06);padding:2px 5px}
+.hidden{display:none}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:28px;padding-top:46px}.hero-side{max-width:560px}.how{grid-template-columns:1fr;gap:26px}.summary{grid-template-columns:repeat(2,1fr)}.panel{padding:20px}.top{padding:20px}}
+@media(max-width:520px){.summary{grid-template-columns:1fr}main{padding:0 18px 56px}.top{padding:16px 18px}nav{gap:14px}}
+@media(max-width:560px){.top{flex-direction:column;align-items:flex-start;gap:10px}nav{gap:14px;font-size:12px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><i></i><span><b>赵栗婧</b><br>教育 × AI</span></a>
+  <nav><a href="index.html">首页</a><a href="workbench.html">工作台</a><a href="tool.html">预检台</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Delivery check / 01</p>
+      <h1>作文批改<br><em>交付预检台</em></h1>
+      <p class="lead">在报告发给家长之前，先把数对一遍。</p>
+      <p class="hero-note">选一个批改报告的 <code>task</code> 文件夹，或一个最终 10 章交付文件夹。检查全部在你电脑上完成，学生原文不会上传。</p>
+    </div>
+    <div class="hero-side">
+      <p><strong>它替人省的不是时间，是“以为好了”。</strong></p>
+      <p>三个分数的来源、四版十章的缺页、学生版里不适合出现的词，以及最后一版里没被替换的占位符，都是交付前最容易漏、也最不该漏的事。</p>
+      <p class="fine">由一次真实的报告交付踩坑做成。规则会随模板迭代。</p>
+    </div>
+  </section>
+  <section class="panel" aria-live="polite">
+    <div class="picker">
+      <input id="folder" type="file" webkitdirectory multiple>
+      <label for="folder">选择文件夹</label>
+      <span class="hint" id="hint">选择包含 essay.json 的 task 文件夹；或包含 10 章报告的交付文件夹。</span>
+      <span class="name" id="name"></span>
+    </div>
+    <div class="toolbar"><span class="mode" id="mode">等待选择</span><span class="fine" id="stamp"></span></div>
+    <div class="summary hidden" id="summary">
+      <div class="stat"><div class="num" id="sPass">0</div><div class="label">通过</div></div>
+      <div class="stat"><div class="num" id="sWarn">0</div><div class="label">需人看一眼</div></div>
+      <div class="stat"><div class="num" id="sFail">0</div><div class="label">要修</div></div>
+      <div class="stat"><div class="num" id="sMode">—</div><div class="label">检查类型</div></div>
+    </div>
+    <div class="verdict hidden" id="verdict"></div>
+    <ul class="checks" id="checks"></ul>
+  </section>
+  <section class="how">
+    <div>
+      <h2>它会看什么</h2>
+      <ol>
+        <li><b>章节齐不齐</b>：通用 / 学生 / 家长 / 教师四版，各十个模块。</li>
+        <li><b>分对不对</b>：score.json、分数卡、六维表、雷达图、合计行，五处是不是同一套。</li>
+        <li><b>话能不能给孩子看</b>：学生版的明显负面词只做提示，交给人看上下文；“失败”可能是学生原文，不能一刀切。</li>
+        <li><b>最后一公里有没有脏东西</b>：TODO、{{}}、[待补]、NaN 之类的生成残留。</li>
+        <li><b>交付包是不是 10 章</b>：最终目录至少 10 个 md，建议同时有 10 个 docx。</li>
+      </ol>
+    </div>
+    <div>
+      <h2>它不替你看什么</h2>
+      <p>分数公不公平、评语有没有说到孩子心里、家长读完会不会愿意继续付费——这些仍然是人的判断。工具只做“结构和数值”的那一层，把人的注意力留给内容。</p>
+      <p class="fine">如果某条 WARN 指向“失败”或“没用”，先看上下文：它很可能只是孩子原文里的词，或训练任务里的正常表达。</p>
+    </div>
+  </section>
+</main>
+<footer><span>作文批改 · 交付预检台</span><span>本地检查 / 不上传学生原文</span></footer>
+<script>
+const MODULES=['m1p1','m1p2','m1p3','m1p4','m2','m3','m4','m5','m6','m7'];
+const VERSIONS=['','student.','parent.','teacher.'];
+const VLABEL={'':'通用/母本','student.':'学生版','parent.':'家长版','teacher.':'教师版'};
+const BANNED=['笨','蠢','差劲','没用','无可救药','垃圾','你错了','糟糕透了','失败'];
+const PH=/\{\{|\}\}|\[待补\]|【待补】|TODO|undefined|NaN|\[TODO\]/;
+const $=id=>document.getElementById(id);
+const input=$('folder'), hint=$('hint'), nameEl=$('name'), modeEl=$('mode');
+input.addEventListener('change', async()=>{
+  const files=[...input.files];
+  if(!files.length) return;
+  nameEl.textContent=files.length+' 个文件';
+  const result=await run(files);
+  render(result);
+});
+function baseDir(paths){
+  const p=paths.find(x=>x.endsWith('report_pack.m1p2.json'));
+  if(!p) return null;
+  return p.slice(0,-'report_pack.m1p2.json'.length);
+}
+function roundHalfUp(x){return Math.floor(Number(x)+0.5);}
+function parseScore(s){const m=String(s).match(/(\d+(?:\.\d+)?)\s*\/\s*100/);return m?parseFloat(m[1]):null;}
+async function run(files){
+  const paths=files.map(f=>f.webkitRelativePath||f.name);
+  const dir=baseDir(paths);
+  const checks=[];
+  const add=(id,sev,ok,msg,ev='')=>{checks.push({id,status:ok?'PASS':(sev==='FAIL'?'FAIL':'WARN'),msg,ev});};
+  const mode=dir?'TASK 包':'交付包';
+  if(dir){
+    const rel=new Map(); files.forEach(f=>{const p=f.webkitRelativePath||f.name; if(p.startsWith(dir)) rel.set(p.slice(dir.length),f);});
+    const need=['essay.json','score.json','report_pack.m1p2.json'];
+    add('task.files','FAIL',need.every(n=>rel.has(n)),'task 包里有 essay.json、score.json、report_pack.m1p2.json',need.filter(n=>!rel.has(n)).join(', '));
+    const missing=[], thin=[];
+    for(const v of VERSIONS) for(const m of MODULES){const fn='chapter.'+v+m+'.md'; if(!rel.has(fn)) missing.push(fn); else if(rel.get(fn).size<80) thin.push(fn);}
+    add('versions.modules','FAIL',missing.length===0,'四版 × 十模块章节齐全',missing.slice(0,10).join(', '));
+    add('versions.nonempty','FAIL',thin.length===0,'每个章节都有内容',thin.slice(0,10).join(', '));
+    const read=async n=>rel.has(n)?await rel.get(n).text():'';
+    const essay=JSON.parse(await read('essay.json')||'{}');
+    const paras=(essay.essay&&essay.essay.text_paragraphs)||[];
+    add('essay.text','FAIL',paras.length>0&&paras.join('').length>100,'学生原文存在且有实质内容',(essay.essay&&essay.essay.title)||'');
+    const score=JSON.parse(await read('score.json')||'{}');
+    const pack=JSON.parse(await read('report_pack.m1p2.json')||'{}');
+    const banner={}; (pack.fills||[]).filter(f=>f.kind==='score_banner').forEach(f=>(f.items||[]).forEach(i=>banner[i.label]=i.value));
+    const table=((pack.fills||[]).find(f=>f.kind==='table')||{}).rows||[];
+    const radar=((pack.fills||[]).find(f=>f.kind==='radar_data')||{}).items||[];
+    if(score.total_100!==undefined&&banner['总分']!==undefined){
+      add('score.banner_total','FAIL',parseScore(banner['总分'])!==null&&roundHalfUp(score.total_100)===Math.round(parseScore(banner['总分'])),'分数卡总分与 score.total_100 四舍五入后一致','score='+score.total_100+' / banner='+banner['总分']);
+      add('score.banner_tier','FAIL',banner['等级']===score.tier_100,'分数卡等级与 score.tier_100 一致','score='+score.tier_100+' / banner='+banner['等级']);
+      const c=score.convert||{}; const exp=(c.lo)+'/'+(c.full); const act=String(banner['折算']||'');
+      add('score.banner_convert','FAIL',act===exp||((c.lo!==c.hi)&&[c.lo+'-'+c.hi+'/'+c.full,c.lo+'~'+c.hi+'/'+c.full].includes(act)),'分数卡折算与 score.convert 一致','score='+exp+' / banner='+act);
+    } else add('score.banner','FAIL',false,'score.json 或分数卡缺字段');
+    const rows=table.filter(r=>!r.is_total); let ws=0, weight=0, bad=false;
+    rows.forEach(r=>{const cells=r.cells||[]; const w=parseFloat(cells[1]), s=parseFloat(cells[2]); if(!isNaN(w)&&!isNaN(s)){ws+=w*s/100; weight+=w;} else bad=true;});
+    add('score.table_rows','FAIL',rows.length===6&&!bad,'六维评分表有 6 行且数值可解析','rows='+rows.length);
+    add('score.weights','FAIL',Math.abs(weight-100)<1e-6,'六维权重合计 100','sum='+weight);
+    add('score.weighted_total','FAIL',score.total_100!==undefined&&Math.abs(ws-score.total_100)<=0.15,'六维加权分与 score.total_100 一致（容差 0.15）','weighted='+ws.toFixed(2)+' / score='+score.total_100);
+    const tr=table.find(r=>r.is_total); if(tr){const cells=tr.cells||[]; add('score.total_row','FAIL',cells.length>=3&&parseScore(cells[2])!==null&&Math.round(parseScore(cells[2]))===roundHalfUp(score.total_100),'合计行与 score.total_100 一致',cells.slice(0,4).join(' / '));}
+    const ts=rows.map(r=>[ (r.cells||[])[0], parseFloat((r.cells||[])[2]) ]);
+    const ro=radar.length===ts.length&&radar.every((it,i)=>String(it.label)===ts[i][0]&&Number(it.score)===ts[i][1]);
+    add('score.radar','FAIL',ro,'雷达图数据与六维表一致',radar.map(i=>i.label+':'+i.score).join(' / '));
+    for(const v of VERSIONS){
+      let hits=[];
+      for(const m of MODULES){const t=await read('chapter.'+v+m+'.md'); const ph=t.match(PH); if(ph) hits.push(m+':'+ph[0]); if(v==='student.'){for(const w of BANNED){const idx=t.indexOf(w); if(idx>=0){const snip=t.slice(Math.max(0,idx-14),Math.min(t.length,idx+w.length+18)).replace(/\s+/g,' '); hits.push(m+':「'+w+'」…'+snip+'…');}}}}
+      const ok=hits.length===0;
+      if(v==='student.') add('content.student_words','WARN',ok,'学生版没有明显负面词/生成残留（命中请看上下文）',hits.slice(0,4).join('；'));
+      else add('content.'+VLABEL[v],'WARN',ok,VLABEL[v]+'没有占位符残留',hits.slice(0,4).join('；'));
+    }
+  } else {
+    const md=files.filter(f=>f.name.endsWith('.md')), docx=files.filter(f=>f.name.endsWith('.docx'));
+    add('delivery.md_count','FAIL',md.length>=10,'最终交付目录至少 10 个 Markdown 章节','发现 '+md.length+' 个 .md');
+    add('delivery.docx_count','WARN',docx.length>=10,'最终交付目录有 10 个 Word 章节','发现 '+docx.length+' 个 .docx');
+    let bad=[]; for(const f of md){const t=await f.text(); if(PH.test(t)) bad.push(f.name);}
+    add('delivery.placeholders','FAIL',bad.length===0,'最终 Markdown 没有占位符残留',bad.slice(0,6).join(', '));
+  }
+  return {mode,checks,dir:dir||''};
+}
+function render(r){
+  const pass=r.checks.filter(c=>c.status==='PASS').length, warn=r.checks.filter(c=>c.status==='WARN').length, fail=r.checks.filter(c=>c.status==='FAIL').length;
+  $('summary').classList.remove('hidden');
+  $('sPass').textContent=pass; $('sWarn').textContent=warn; $('sFail').textContent=fail; $('sMode').textContent=r.mode==='TASK 包'?'Task':'交付';
+  modeEl.textContent=r.mode + (r.dir?' · '+(r.dir.split('/').slice(-2,-1)[0]||'task'):'');
+  const v=$('verdict'); v.classList.remove('hidden','ok','warn','fail');
+  if(fail>0){v.classList.add('fail');v.innerHTML='有 '+fail+' 项要先修<small>修完再发。点击或回源头改，报告本身没有被动过。</small>';}
+  else if(warn>0){v.classList.add('warn');v.innerHTML='有 '+warn+' 项要人看一眼<small>多数是上下文词，读完再决定。结构和分数已经通过。</small>';}
+  else {v.classList.add('ok');v.innerHTML='可以交付<small>结构、分数和交付卫生检查都过了。</small>';}
+  const ul=$('checks'); ul.innerHTML='';
+  r.checks.forEach(c=>{const li=document.createElement('li'); li.innerHTML='<span class="badge '+c.status+'">'+c.status+'</span><div><div class="check-msg">'+esc(c.msg)+'</div>'+(c.ev?'<div class="check-ev">'+esc(c.ev)+'</div>':'')+'</div>'; ul.appendChild(li);});
+  $('stamp').textContent='检查结果只保留在当前页面，刷新即清空。';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+</script>
+</body>
+</html>
